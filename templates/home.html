@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio-Metric Cost Predictor | 2050</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --neon-blue: #00f3ff;
+            --neon-purple: #bc13fe;
+            --text-color: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: #050505;
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 10s infinite alternate;
+        }
+        .orb-1 { width: 300px; height: 300px; background: var(--neon-blue); top: 10%; left: 20%; }
+        .orb-2 { width: 400px; height: 400px; background: var(--neon-purple); bottom: 10%; right: 20%; animation-delay: -5s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 50px); }
+        }
+
+        /* Main Glass Card */
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            position: relative;
+        }
+
+        /* Holographic Header */
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--neon-blue), #fff, var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input, select {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            padding: 12px 15px;
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        /* Customizing Select Dropdown arrow */
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2300f3ff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px top 50%;
+            background-size: 12px auto;
+        }
+
+        /* Button */
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, transparent 5%, var(--neon-blue) 5%);
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 0;
+            margin-top: 10px;
+            cursor: pointer;
+            box-shadow: 6px 0px 0px #00c2cc;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0px 0px 20px var(--neon-blue);
+            transform: scale(1.02);
+            background: linear-gradient(45deg, transparent 5%, #fff 5%);
+        }
+
+        /* Result Display (The HUD) */
+        .result-overlay {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid var(--neon-blue);
+            border-radius: 8px;
+            text-align: center;
+            animation: glow 2s infinite alternate;
+        }
+
+        .result-text {
+            color: var(--neon-blue);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .result-value {
+            display: block;
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 5px;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px rgba(0, 243, 255, 0.2); }
+            to { box-shadow: 0 0 20px rgba(0, 243, 255, 0.6); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="container">
+        <h1>Medical Cost AI</h1>
+        <form action="{{ url_for('predict_datapoint')}}" method="post">
+            
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" name="age" placeholder="Ex: 30" required min="18" max="100" autocomplete="off" />
+            </div>
+
+            <div class="form-group">
+                <label>Biological Sex</label>
+                <select name="sex" required>
+                    <option value="" disabled selected>Select Sex</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>BMI Index</label>
+                <input type="number" name="bmi" step="0.1" placeholder="Ex: 25.4" required autocomplete="off" />
+            </div>
+
+            <div class="form-group">
+                <label>Dependents (Children)</label>
+                <input type="number" name="children" placeholder="Ex: 0" required min="0" autocomplete="off" />
+            </div>
+
+            <div class="form-group">
+                <label>Smoker Status</label>
+                <select name="smoker" required>
+                    <option value="" disabled selected>Select Status</option>
+                    <option value="no">Non-Smoker</option>
+                    <option value="yes">Smoker</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Region</label>
+                <select name="region" required>
+                    <option value="" disabled selected>Select Zone</option>
+                    <option value="southwest">Southwest</option>
+                    <option value="southeast">Southeast</option>
+                    <option value="northwest">Northwest</option>
+                    <option value="northeast">Northeast</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-submit">Initialize Prediction</button>
+        </form>
+
+        {% if results %}
+        <div class="result-overlay">
+            <span class="result-text">Estimated Premium</span>
+            <span class="result-value">${{ "{:.2f}".format(results) }}</span>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
